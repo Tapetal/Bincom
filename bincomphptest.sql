@@ -1,19 +1,21 @@
 -- phpMyAdmin SQL Dump
--- version 3.2.0.1
--- http://www.phpmyadmin.net
+-- version 5.2.1
+-- https://www.phpmyadmin.net/
 --
--- Host: localhost
--- Generation Time: May 20, 2011 at 05:08 PM
--- Server version: 5.1.36
--- PHP Version: 5.2.9-2
+-- Host: 127.0.0.1
+-- Generation Time: Nov 05, 2025 at 05:37 PM
+-- Server version: 10.4.32-MariaDB
+-- PHP Version: 8.2.12
 
-SET SQL_MODE="NO_AUTO_VALUE_ON_ZERO";
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
 
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
 /*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
-/*!40101 SET NAMES utf8 */;
+/*!40101 SET NAMES utf8mb4 */;
 
 --
 -- Database: `bincomphptest`
@@ -25,16 +27,14 @@ SET SQL_MODE="NO_AUTO_VALUE_ON_ZERO";
 -- Table structure for table `agentname`
 --
 
-DROP TABLE IF EXISTS `agentname`;
-CREATE TABLE IF NOT EXISTS `agentname` (
-  `name_id` int(11) NOT NULL AUTO_INCREMENT,
+CREATE TABLE `agentname` (
+  `name_id` int(11) NOT NULL,
   `firstname` varchar(255) NOT NULL,
   `lastname` varchar(255) NOT NULL,
   `email` varchar(255) DEFAULT NULL,
   `phone` char(13) NOT NULL,
-  `pollingunit_uniqueid` int(11) NOT NULL,
-  PRIMARY KEY (`name_id`)
-) ENGINE=MyISAM  DEFAULT CHARSET=latin1 AUTO_INCREMENT=5 ;
+  `pollingunit_uniqueid` int(11) NOT NULL
+) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
 -- Dumping data for table `agentname`
@@ -52,17 +52,15 @@ INSERT INTO `agentname` (`name_id`, `firstname`, `lastname`, `email`, `phone`, `
 -- Table structure for table `announced_lga_results`
 --
 
-DROP TABLE IF EXISTS `announced_lga_results`;
-CREATE TABLE IF NOT EXISTS `announced_lga_results` (
-  `result_id` int(11) NOT NULL AUTO_INCREMENT,
+CREATE TABLE `announced_lga_results` (
+  `result_id` int(11) NOT NULL,
   `lga_name` varchar(50) NOT NULL,
   `party_abbreviation` char(4) NOT NULL,
   `party_score` int(11) NOT NULL,
   `entered_by_user` varchar(50) NOT NULL,
   `date_entered` datetime NOT NULL,
-  `user_ip_address` varchar(50) NOT NULL,
-  PRIMARY KEY (`result_id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=latin1 AUTO_INCREMENT=244 ;
+  `user_ip_address` varchar(50) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
 -- Dumping data for table `announced_lga_results`
@@ -301,17 +299,15 @@ INSERT INTO `announced_lga_results` (`result_id`, `lga_name`, `party_abbreviatio
 -- Table structure for table `announced_pu_results`
 --
 
-DROP TABLE IF EXISTS `announced_pu_results`;
-CREATE TABLE IF NOT EXISTS `announced_pu_results` (
-  `result_id` int(11) NOT NULL AUTO_INCREMENT,
+CREATE TABLE `announced_pu_results` (
+  `result_id` int(11) NOT NULL,
   `polling_unit_uniqueid` varchar(50) NOT NULL,
   `party_abbreviation` char(4) NOT NULL,
   `party_score` int(11) NOT NULL,
   `entered_by_user` varchar(50) NOT NULL,
   `date_entered` datetime NOT NULL,
-  `user_ip_address` varchar(50) NOT NULL,
-  PRIMARY KEY (`result_id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=latin1 AUTO_INCREMENT=261 ;
+  `user_ip_address` varchar(50) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
 -- Dumping data for table `announced_pu_results`
@@ -467,7 +463,25 @@ INSERT INTO `announced_pu_results` (`result_id`, `polling_unit_uniqueid`, `party
 (257, '27', 'JP', 991, 'BRIGHT OTERI, OGUNMERU DARE', '2011-04-26 18:47:53', '192.168.1.114'),
 (258, '27', 'ANPP', 903, 'BRIGHT OTERI, OGUNMERU DARE', '2011-04-26 18:47:53', '192.168.1.114'),
 (259, '27', 'LABO', 492, 'BRIGHT OTERI, OGUNMERU DARE', '2011-04-26 18:47:53', '192.168.1.114'),
-(260, '27', 'CPP', 700, 'BRIGHT OTERI, OGUNMERU DARE', '2011-04-26 18:47:53', '192.168.1.114');
+(260, '27', 'CPP', 700, 'BRIGHT OTERI, OGUNMERU DARE', '2011-04-26 18:47:53', '192.168.1.114'),
+(261, '19', 'ACN', 5, 'Admin', '2025-11-05 16:47:33', '::1'),
+(262, '19', 'ANPP', 10, 'Admin', '2025-11-05 16:47:33', '::1'),
+(263, '19', 'CDC', 15, 'Admin', '2025-11-05 16:47:33', '::1'),
+(264, '19', 'CPP', 20, 'Admin', '2025-11-05 16:47:33', '::1'),
+(265, '19', 'DPP', 25, 'Admin', '2025-11-05 16:47:33', '::1'),
+(266, '19', 'JP', 30, 'Admin', '2025-11-05 16:47:33', '::1'),
+(267, '19', 'LABO', 33, 'Admin', '2025-11-05 16:47:33', '::1'),
+(268, '19', 'PDP', 37, 'Admin', '2025-11-05 16:47:33', '::1'),
+(269, '19', 'PPA', 8, 'Admin', '2025-11-05 16:47:33', '::1'),
+(270, '17', 'ACN', 1, 'Admin', '2025-11-05 16:57:05', '::1'),
+(271, '17', 'ANPP', 2, 'Admin', '2025-11-05 16:57:05', '::1'),
+(272, '17', 'CDC', 3, 'Admin', '2025-11-05 16:57:05', '::1'),
+(273, '17', 'CPP', 4, 'Admin', '2025-11-05 16:57:05', '::1'),
+(274, '17', 'DPP', 5, 'Admin', '2025-11-05 16:57:05', '::1'),
+(275, '17', 'JP', 6, 'Admin', '2025-11-05 16:57:05', '::1'),
+(276, '17', 'LABO', 7, 'Admin', '2025-11-05 16:57:05', '::1'),
+(277, '17', 'PDP', 8, 'Admin', '2025-11-05 16:57:05', '::1'),
+(278, '17', 'PPA', 9, 'Admin', '2025-11-05 16:57:05', '::1');
 
 -- --------------------------------------------------------
 
@@ -475,22 +489,15 @@ INSERT INTO `announced_pu_results` (`result_id`, `polling_unit_uniqueid`, `party
 -- Table structure for table `announced_state_results`
 --
 
-DROP TABLE IF EXISTS `announced_state_results`;
-CREATE TABLE IF NOT EXISTS `announced_state_results` (
-  `result_id` int(11) NOT NULL AUTO_INCREMENT,
+CREATE TABLE `announced_state_results` (
+  `result_id` int(11) NOT NULL,
   `state_name` varchar(50) NOT NULL,
   `party_abbreviation` char(4) NOT NULL,
   `party_score` int(11) NOT NULL,
   `entered_by_user` varchar(50) NOT NULL,
   `date_entered` datetime NOT NULL,
-  `user_ip_address` varchar(50) NOT NULL,
-  PRIMARY KEY (`result_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=latin1 AUTO_INCREMENT=1 ;
-
---
--- Dumping data for table `announced_state_results`
---
-
+  `user_ip_address` varchar(50) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 -- --------------------------------------------------------
 
@@ -498,22 +505,15 @@ CREATE TABLE IF NOT EXISTS `announced_state_results` (
 -- Table structure for table `announced_ward_results`
 --
 
-DROP TABLE IF EXISTS `announced_ward_results`;
-CREATE TABLE IF NOT EXISTS `announced_ward_results` (
-  `result_id` int(11) NOT NULL AUTO_INCREMENT,
+CREATE TABLE `announced_ward_results` (
+  `result_id` int(11) NOT NULL,
   `ward_name` varchar(50) NOT NULL,
   `party_abbreviation` char(4) NOT NULL,
   `party_score` int(11) NOT NULL,
   `entered_by_user` varchar(50) NOT NULL,
   `date_entered` datetime NOT NULL,
-  `user_ip_address` varchar(50) NOT NULL,
-  PRIMARY KEY (`result_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=latin1 AUTO_INCREMENT=1 ;
-
---
--- Dumping data for table `announced_ward_results`
---
-
+  `user_ip_address` varchar(50) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 -- --------------------------------------------------------
 
@@ -521,18 +521,16 @@ CREATE TABLE IF NOT EXISTS `announced_ward_results` (
 -- Table structure for table `lga`
 --
 
-DROP TABLE IF EXISTS `lga`;
-CREATE TABLE IF NOT EXISTS `lga` (
-  `uniqueid` int(11) NOT NULL AUTO_INCREMENT,
+CREATE TABLE `lga` (
+  `uniqueid` int(11) NOT NULL,
   `lga_id` int(11) NOT NULL,
   `lga_name` varchar(50) NOT NULL,
   `state_id` int(50) NOT NULL,
-  `lga_description` text,
+  `lga_description` text DEFAULT NULL,
   `entered_by_user` varchar(50) NOT NULL,
   `date_entered` datetime NOT NULL,
-  `user_ip_address` varchar(50) NOT NULL,
-  PRIMARY KEY (`uniqueid`)
-) ENGINE=InnoDB  DEFAULT CHARSET=latin1 AUTO_INCREMENT=26 ;
+  `user_ip_address` varchar(50) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
 -- Dumping data for table `lga`
@@ -571,13 +569,11 @@ INSERT INTO `lga` (`uniqueid`, `lga_id`, `lga_name`, `state_id`, `lga_descriptio
 -- Table structure for table `party`
 --
 
-DROP TABLE IF EXISTS `party`;
-CREATE TABLE IF NOT EXISTS `party` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+CREATE TABLE `party` (
+  `id` int(11) NOT NULL,
   `partyid` varchar(11) NOT NULL,
-  `partyname` varchar(11) NOT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=MyISAM  DEFAULT CHARSET=latin1 AUTO_INCREMENT=10 ;
+  `partyname` varchar(11) NOT NULL
+) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
 -- Dumping data for table `party`
@@ -600,23 +596,21 @@ INSERT INTO `party` (`id`, `partyid`, `partyname`) VALUES
 -- Table structure for table `polling_unit`
 --
 
-DROP TABLE IF EXISTS `polling_unit`;
-CREATE TABLE IF NOT EXISTS `polling_unit` (
-  `uniqueid` int(11) NOT NULL AUTO_INCREMENT,
+CREATE TABLE `polling_unit` (
+  `uniqueid` int(11) NOT NULL,
   `polling_unit_id` int(11) NOT NULL,
   `ward_id` int(11) NOT NULL,
   `lga_id` int(11) NOT NULL,
   `uniquewardid` int(11) DEFAULT NULL,
   `polling_unit_number` varchar(50) DEFAULT NULL,
   `polling_unit_name` varchar(50) DEFAULT NULL,
-  `polling_unit_description` text,
+  `polling_unit_description` text DEFAULT NULL,
   `lat` varchar(255) DEFAULT NULL,
   `long` varchar(255) DEFAULT NULL,
   `entered_by_user` varchar(50) DEFAULT NULL,
   `date_entered` datetime DEFAULT NULL,
-  `user_ip_address` varchar(50) DEFAULT NULL,
-  PRIMARY KEY (`uniqueid`)
-) ENGINE=InnoDB  DEFAULT CHARSET=latin1 AUTO_INCREMENT=280 ;
+  `user_ip_address` varchar(50) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
 -- Dumping data for table `polling_unit`
@@ -902,12 +896,10 @@ INSERT INTO `polling_unit` (`uniqueid`, `polling_unit_id`, `ward_id`, `lga_id`, 
 -- Table structure for table `states`
 --
 
-DROP TABLE IF EXISTS `states`;
-CREATE TABLE IF NOT EXISTS `states` (
+CREATE TABLE `states` (
   `state_id` int(11) NOT NULL,
-  `state_name` varchar(50) NOT NULL,
-  PRIMARY KEY (`state_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+  `state_name` varchar(50) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
 -- Dumping data for table `states`
@@ -958,18 +950,16 @@ INSERT INTO `states` (`state_id`, `state_name`) VALUES
 -- Table structure for table `ward`
 --
 
-DROP TABLE IF EXISTS `ward`;
-CREATE TABLE IF NOT EXISTS `ward` (
-  `uniqueid` int(11) NOT NULL AUTO_INCREMENT,
+CREATE TABLE `ward` (
+  `uniqueid` int(11) NOT NULL,
   `ward_id` int(11) NOT NULL,
   `ward_name` varchar(50) NOT NULL,
   `lga_id` int(11) NOT NULL,
-  `ward_description` text,
+  `ward_description` text DEFAULT NULL,
   `entered_by_user` varchar(50) NOT NULL,
   `date_entered` datetime NOT NULL,
-  `user_ip_address` varchar(50) NOT NULL,
-  PRIMARY KEY (`uniqueid`)
-) ENGINE=InnoDB  DEFAULT CHARSET=latin1 AUTO_INCREMENT=264 ;
+  `user_ip_address` varchar(50) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
 -- Dumping data for table `ward`
@@ -1239,3 +1229,130 @@ INSERT INTO `ward` (`uniqueid`, `ward_id`, `ward_name`, `lga_id`, `ward_descript
 (261, 0, 'Oporoza', 35, 'Oporoza', 'Bincom', '0000-00-00 00:00:00', '127.0.0.1'),
 (262, 0, 'Orere', 35, 'Orere', 'Bincom', '0000-00-00 00:00:00', '127.0.0.1'),
 (263, 0, 'Ugborodo', 35, 'Ugborodo', 'Bincom', '0000-00-00 00:00:00', '127.0.0.1');
+
+--
+-- Indexes for dumped tables
+--
+
+--
+-- Indexes for table `agentname`
+--
+ALTER TABLE `agentname`
+  ADD PRIMARY KEY (`name_id`);
+
+--
+-- Indexes for table `announced_lga_results`
+--
+ALTER TABLE `announced_lga_results`
+  ADD PRIMARY KEY (`result_id`);
+
+--
+-- Indexes for table `announced_pu_results`
+--
+ALTER TABLE `announced_pu_results`
+  ADD PRIMARY KEY (`result_id`);
+
+--
+-- Indexes for table `announced_state_results`
+--
+ALTER TABLE `announced_state_results`
+  ADD PRIMARY KEY (`result_id`);
+
+--
+-- Indexes for table `announced_ward_results`
+--
+ALTER TABLE `announced_ward_results`
+  ADD PRIMARY KEY (`result_id`);
+
+--
+-- Indexes for table `lga`
+--
+ALTER TABLE `lga`
+  ADD PRIMARY KEY (`uniqueid`);
+
+--
+-- Indexes for table `party`
+--
+ALTER TABLE `party`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `polling_unit`
+--
+ALTER TABLE `polling_unit`
+  ADD PRIMARY KEY (`uniqueid`);
+
+--
+-- Indexes for table `states`
+--
+ALTER TABLE `states`
+  ADD PRIMARY KEY (`state_id`);
+
+--
+-- Indexes for table `ward`
+--
+ALTER TABLE `ward`
+  ADD PRIMARY KEY (`uniqueid`);
+
+--
+-- AUTO_INCREMENT for dumped tables
+--
+
+--
+-- AUTO_INCREMENT for table `agentname`
+--
+ALTER TABLE `agentname`
+  MODIFY `name_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- AUTO_INCREMENT for table `announced_lga_results`
+--
+ALTER TABLE `announced_lga_results`
+  MODIFY `result_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=244;
+
+--
+-- AUTO_INCREMENT for table `announced_pu_results`
+--
+ALTER TABLE `announced_pu_results`
+  MODIFY `result_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=279;
+
+--
+-- AUTO_INCREMENT for table `announced_state_results`
+--
+ALTER TABLE `announced_state_results`
+  MODIFY `result_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `announced_ward_results`
+--
+ALTER TABLE `announced_ward_results`
+  MODIFY `result_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `lga`
+--
+ALTER TABLE `lga`
+  MODIFY `uniqueid` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=26;
+
+--
+-- AUTO_INCREMENT for table `party`
+--
+ALTER TABLE `party`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+
+--
+-- AUTO_INCREMENT for table `polling_unit`
+--
+ALTER TABLE `polling_unit`
+  MODIFY `uniqueid` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=280;
+
+--
+-- AUTO_INCREMENT for table `ward`
+--
+ALTER TABLE `ward`
+  MODIFY `uniqueid` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=264;
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
